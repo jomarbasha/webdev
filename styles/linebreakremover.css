@@ -1,0 +1,23 @@
+@font-face {
+    font-family: 'geor';
+    src: url(/fonts/georgia.ttf);
+}
+
+body {
+    background-color: rgba(207, 191, 48, 0.355);
+    background-image: url(/images/cleanedparchmtext.png);
+}
+
+h1 {
+    text-align: center;
+}
+
+.nontitle {
+    font-family: 'geor';
+    font-size: x-large;
+}
+
+.radioGroup {
+    font-family: 'geor';
+    font-size: x-large;
+}

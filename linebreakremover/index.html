@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<head>
+  <title>line break remover</title>
+  <link rel="stylesheet" type="text/css" href="/styles/linebreakremover.css">
+  <script src="/scripts/linebreakremover.js" defer></script>
+  <link rel="icon" href="/linebreakremover/favicon.ico">
+</head>
+
+
+<body>
+  <h1 style="font-size:3rem ;">Line Break Remover</h1>
+  <br>
+  <br>
+  <fieldset class="radioGroup">
+    <legend>Type of Removal</legend>
+    <label for="removeAllRadioButton">
+      <input id="removeAllRadioButton" name="how" type="radio" style="margin-bottom: 2%;" value="removeAll"
+        checked="checked">
+      remove ALL
+    </label>
+    <br>
+    <label for="preserveParagraphsRadioButton">
+      <input id="preserveParagraphsRadioButton" name="how" type="radio" value="preserveParagraphs">
+      preserve paragraphs (best attempt)
+
+    </label>
+  </fieldset>
+  <br>
+
+  <br>
+  <div style=" margin-bottom: 1%; text-indent: 1rem;" class="nontitle">
+    paste your text below:
+  </div>
+  <!-- box-sizing style below, Prevents padding/borders from breaking width -->
+  <textarea id="rmvlnbrksinput" style="width: 80%;
+  max-width: 100%;
+  min-height:8lh;
+  box-sizing: border-box;
+  padding: 0.7rem;
+  font-size:14px; 
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  ">
+
+  </textarea>
+  <br>
+  <br>
+  <button id="triggerlnbrkrmv" type="button" style="font-size: medium;
+  padding: .8%;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;">
+    REMOVE </button>
+  <br>
+  
+  
+  <br>
+  <br>
+
+  <div style=" margin-bottom: 1%; text-indent: 1rem;" class="nontitle">
+    output:
+  </div>
+  <textarea id="rmvlnbrksoutput" style=
+  "width: 80%;
+  max-width: 100%;
+  min-height:8lh;
+  box-sizing: border-box;
+  padding: 0.7rem; 
+  font-size:14px;
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  ">
+  </textarea>
+  <br>
+  <br>
+  <button id="triggersendtoclipboard" type="button" style="font-size: large;
+  padding: .8%;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;">
+    Copy to Clipboard </button>
+  <br>
+  <br>
+
+
+  <div style=" margin-bottom: 1%; text-indent: 1rem; font-size: medium;" class="nontitle">
+    (optional post-processing) delete any repeating headers/footers - paste in boxes (as they appear in output):
+  </div>
+  <!-- box-sizing style below, Prevents padding/borders from breaking width -->
+  <textarea id="repeating-header" style="width: 25%;
+  max-width: 50%;
+  min-height:1lh;
+  box-sizing: border-box;
+  padding: 0.7rem;
+  font-size:13px; 
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  ">
+  </textarea>
+  <textarea id="repeating-footer" style="width: 25%;
+  max-width: 50%;
+  min-height:1lh;
+  box-sizing: border-box;
+  padding: 0.7rem;
+  font-size:13px; 
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  ">
+  </textarea>
+  <button id="trigger-headfoot-removal" type="button" style="font-size: medium;
+  padding: .7%;
+  position: relative;
+  top: -20px;
+  left: 20px;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;">
+    remove </button>
+<br>
+  <br>
+  <br>
+  <br>
+  <a href="../index.html" style="padding: 1rem; background-color:rgb(255, 169, 40); 
+      color: rgb(2, 63, 99); 
+       font-size: x-large ;
+       font-weight: bold;
+       ">
+    back to main</a>
+  <br>
+
+</body>
+
+</html>
