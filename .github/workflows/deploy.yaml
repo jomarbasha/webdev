@@ -1,6 +1,10 @@
 name: GitHub Actions Deploy
 run-name: ${{ github.actor }}
-on: [push]
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 jobs:
   Deploy-To-Servers:
     runs-on: ubuntu-latest
