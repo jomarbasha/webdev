@@ -12,6 +12,6 @@ jobs:
           host: ${{ secrets.aws-host }}
           username: ec2-user
           key: ${{ secrets.aws-key }}
-          scripts: git -C /home/ec2-user/webdev pull && docker compose -f /home/ec2-user/docker/nginx/compose.yaml up -d
+          script: git -C /home/ec2-user/webdev pull && docker compose -f /home/ec2-user/docker/nginx/compose.yaml up -d
       #- name: Deploy to homelab
 
