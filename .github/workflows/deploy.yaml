@@ -9,9 +9,9 @@ jobs:
       - name: Deploy to AWS
         uses: appleboy/ssh-action@v1
         with:
-          host: ${{ secrets.aws-host }}
+          host: ${{ secrets.aws_host }}
           username: ec2-user
-          key: ${{ secrets.aws-key }}
+          key: ${{ secrets.aws_key }}
           script: git -C /home/ec2-user/webdev pull && docker compose -f /home/ec2-user/docker/nginx/compose.yaml up -d
       #- name: Deploy to homelab
 
