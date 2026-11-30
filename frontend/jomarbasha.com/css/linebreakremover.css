@@ -1,11 +1,11 @@
 @font-face {
     font-family: 'geor';
-    src: url(/fonts/georgia.ttf);
+    src: url(../fonts/georgia.ttf);
 }
 
 body {
     background-color: rgba(207, 191, 48, 0.355);
-    background-image: url(/images/cleanedparchmtext.png);
+    background-image: url(../img/textures/cleanedparchmtext.png);
 }
 
 h1 {
