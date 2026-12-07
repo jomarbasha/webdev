@@ -35,6 +35,10 @@ jobs:
           echo "$proxcmd" >> /home/runner/.ssh/config
           echo "${{ secrets.homelab_key }}" > /home/runner/.ssh/id_ed25519
           chmod 600 /home/runner/.ssh/id_ed25519
+      - name: debug
+        run: |
+          echo "hash:" && ssh-keygen -l -f /home/runner/.ssh/id_ed25519
+          wc -l /home/runner/.ssh/id_ed25519
       - name: Deploy to Homelab
         run: |
           keylocation="/home/runner/.ssh/id_ed25519"
