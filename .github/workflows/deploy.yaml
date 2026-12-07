@@ -6,7 +6,7 @@ on:
       - main
   workflow_dispatch:
 jobs:
-  Deploy-To-Servers:
+  Deploy-To-AWS:
     runs-on: ubuntu-latest
     steps:
       - run: echo "repo is {{ github.repository }}"
@@ -20,5 +20,18 @@ jobs:
             git config --global --add safe.directory /home/ec2-user/webdev
             git -C /home/ec2-user/webdev pull
             docker compose -f /home/ec2-user/docker/nginx/compose.yaml up -d
-      #- name: Deploy to homelab
-
+  Deploy-To-Homelab:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "repo is {{ github.repository }}"
+      - name: Deploy to Homelab
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.homelab_host }}
+          port: 2202
+          username: jomar
+          key: ${{ secrets.homelab_key }}
+          script: |
+            git config --global --add safe.directory /home/jomar/projects/webdev
+            git -C /home/jomar/projects/webdev pull
+            docker compose -f /home/jomar/docker/nginx1/docker-compose.yaml up -d
