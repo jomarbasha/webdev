@@ -24,11 +24,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "repo is {{ github.repository }}"
+      - name: Install Cloudflared on Runner
+        run: |
+        curl -L --output cloudflared \
+        https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
+        && chmod +x cloudflared
+        mkdir -p /home/runner/.ssh
+        echo "Host ssh.jomarbasha.com" > /home/runner/.ssh/config
+        echo "  ProxyCommand ./cloudflared access ssh --service-token-id ${{ secrets.cloudflare_service_token_client_id }}  --service-token-secret  ${{ secrets.cloudflare_service_token_client_secret }}  --hostname %H" \
+        >> /home/runner/.ssh/config
       - name: Deploy to Homelab
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.homelab_host }}
-          port: 2202
           username: jomar
           key: ${{ secrets.homelab_key }}
           script: |
