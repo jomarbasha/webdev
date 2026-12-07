@@ -33,13 +33,18 @@ jobs:
           echo "Host ssh.jomarbasha.com" > /home/runner/.ssh/config
           proxcmd="  ProxyCommand ./cloudflared access ssh --service-token-id ${{ secrets.cloudflare_service_token_client_id }}  --service-token-secret  ${{ secrets.cloudflare_service_token_client_secret }}  --hostname %H"
           echo "$proxcmd" >> /home/runner/.ssh/config
+          echo "${{ secrets.homelab_key }}" > /home/runner/.ssh/id_ed25519
+          chmod 600 /home/runner/.ssh/id_ed25519
       - name: Deploy to Homelab
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.homelab_host }}
-          username: jomar
-          key: ${{ secrets.homelab_key }}
-          script: |
-            git config --global --add safe.directory /home/jomar/projects/webdev
-            git -C /home/jomar/projects/webdev pull
-            docker compose -f /home/jomar/docker/nginx1/docker-compose.yaml up -d
+        run: |
+          keylocation="/home/runner/.ssh/id_ed25519"
+          ssh -i "$keylocation" -o StrictHostKeyChecking=no jomar@ssh.jomarbasha.com "git -C /home/jomar/projects/webdev pull && docker compose -f /home/jomar/docker/nginx1/docker-compose.yaml up -d"
+
+#         with:
+#          host: ${{ secrets.homelab_host }}
+#          username: jomar
+ #         key: ${{ secrets.homelab_key }}
+  #        script: |
+   #         git config --global --add safe.directory /home/jomar/projects/webdev
+    #        git -C /home/jomar/projects/webdev pull
+     #       docker compose -f /home/jomar/docker/nginx1/docker-compose.yaml up -d
