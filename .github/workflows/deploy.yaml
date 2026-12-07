@@ -26,13 +26,13 @@ jobs:
       - run: echo "repo is {{ github.repository }}"
       - name: Install Cloudflared on Runner
         run: |
-        URL="https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64"
-        curl -L --output cloudflared "$URL"
-        chmod +x cloudflared
-        mkdir -p /home/runner/.ssh
-        echo "Host ssh.jomarbasha.com" > /home/runner/.ssh/config
-        proxcmd="  ProxyCommand ./cloudflared access ssh --service-token-id ${{ secrets.cloudflare_service_token_client_id }}  --service-token-secret  ${{ secrets.cloudflare_service_token_client_secret }}  --hostname %H"
-        echo "$proxcmd" >> /home/runner/.ssh/config
+          URL="https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64"
+          curl -L --output cloudflared "$URL"
+          chmod +x cloudflared
+          mkdir -p /home/runner/.ssh
+          echo "Host ssh.jomarbasha.com" > /home/runner/.ssh/config
+          proxcmd="  ProxyCommand ./cloudflared access ssh --service-token-id ${{ secrets.cloudflare_service_token_client_id }}  --service-token-secret  ${{ secrets.cloudflare_service_token_client_secret }}  --hostname %H"
+          echo "$proxcmd" >> /home/runner/.ssh/config
       - name: Deploy to Homelab
         uses: appleboy/ssh-action@v1
         with:
