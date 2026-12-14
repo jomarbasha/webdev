@@ -50,11 +50,11 @@ jobs:
           ls -l /home/runner/
           ssh-keygen -l -f /home/runner/.ssh/id_ed25519
           wc -l /home/runner/.ssh/id_ed25519
-          ls -lA /home/runner/.ssh/
+          ls -lA /home/runner/.ssh
       - name: Deploy to Homelab
         run: |
           keylocation="/home/runner/.ssh/id_ed25519"
-          ssh -i "$keylocation" -o StrictHostKeyChecking=no jomar@ssh.jomarbasha.com "git -C /home/jomar/projects/webdev pull && docker compose -f /home/jomar/docker/nginx1/docker-compose.yaml up -d"
+          ssh -vvv -i "$keylocation" -o StrictHostKeyChecking=no jomar@ssh.jomarbasha.com "git -C /home/jomar/projects/webdev pull && docker compose -f /home/jomar/docker/nginx1/docker-compose.yaml up -d"
 
 #         with:
 #          host: ${{ secrets.homelab_host }}
