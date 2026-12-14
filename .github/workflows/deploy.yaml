@@ -36,8 +36,8 @@ jobs:
           proxcmd="  ProxyCommand ./cloudflared access ssh --service-token-id ${{ secrets.cloudflare_service_token_client_id }}  --service-token-secret  ${{ secrets.cloudflare_service_token_client_secret }}  --hostname ssh.jomarbasha.com"
           echo "$proxcmd" >> /home/runner/.ssh/config
           echo "Key length: ${#KEY_BASE64}"
-          printf "$KEY_BASE64" | sha256sum | echo
-          printf "$KEY_BASE64" | base64 --decode | sha256sum | echo
+          printf "$KEY_BASE64" | sha256sum 
+          printf "$KEY_BASE64" | base64 --decode | sha256sum
           printf "$KEY_BASE64" | base64 --decode > /home/runner/.ssh/id_ed25519
           chmod 600 /home/runner/.ssh/id_ed25519
       - name: debug
