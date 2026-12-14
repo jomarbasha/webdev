@@ -40,12 +40,17 @@ jobs:
           printf "$KEY_BASE64" | base64 --decode | sha256sum
           printf "$KEY_BASE64" | base64 --decode > /home/runner/.ssh/id_ed25519
           chmod 600 /home/runner/.ssh/id_ed25519
+          chown runner:runner /home/runner/.ssh/id_ed25519
+          chown runner:runner /home/runner/.ssh
+          chmod 700 /home/runner/.ssh
+
       - name: debug
         run: |
           ls -l /home/runner/.ssh/id_ed25519
           ls -l /home/runner/
           ssh-keygen -l -f /home/runner/.ssh/id_ed25519
           wc -l /home/runner/.ssh/id_ed25519
+          ls -lA /home/runner/.ssh/
       - name: Deploy to Homelab
         run: |
           keylocation="/home/runner/.ssh/id_ed25519"
