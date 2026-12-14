@@ -51,6 +51,7 @@ jobs:
           ssh-keygen -l -f /home/runner/.ssh/id_ed25519
           wc -l /home/runner/.ssh/id_ed25519
           ls -lA /home/runner/.ssh
+          ssh-keygen -y -f /home/runner/.ssh/id_ed25519
       - name: Deploy to Homelab
         run: |
           keylocation="/home/runner/.ssh/id_ed25519"
