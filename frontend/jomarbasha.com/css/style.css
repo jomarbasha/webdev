@@ -1,0 +1,161 @@
+* {}
+
+
+@font-face {
+    font-family: Montserrat;
+    src: url(../fonts/Montserrat/static/Montserrat-Regular.ttf);
+}
+
+@font-face {
+    font-family: Futura;
+    src: url(../fonts/Futura/Futura.woff2);
+    font
+}
+
+@font-face {
+    font-family: FuturaPT;
+    src: url(../fonts/Futura/FuturaPTwebbook.ttf);
+}
+
+@font-face {
+    font-family: FuturaBold;
+    src: url(../fonts/Futura/Futura-Bld.woff2);
+}
+
+#nav {}
+
+body {
+    background-color: #f9f6f2;
+    /* some offwhite choices #fcfcfc  or  #f9f6f2   
+    also, if using latter, this slightly darker color fits in as submenu box: #f4eee5   */
+
+
+}
+
+#wrapper {
+    max-width: 900px;
+    margin: 10px auto;
+    padding: 75px;
+}
+
+
+#logo {
+    font-family: FuturaPT;
+    font-size: 46px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 22px;
+    display: inline-block;
+}
+
+h2 {
+    font-family: FuturaBold;
+    letter-spacing: .02em;
+    margin: 0;
+    font-weight: light;
+    font-size: 26px;
+}
+
+#logo a:hover {
+    color: #3e3e3e;
+}
+
+body a {
+    color: black;
+    text-decoration: none;
+}
+
+#nav a {
+    color: #8d8d8d;
+    letter-spacing: 1px;
+    font-size: 13px;
+    text-transform: uppercase;
+    line-height: 26px;
+    font-family: FuturaPT;
+}
+
+#nav {
+    list-style-type: none;
+    position: relative;
+    z-index: 890;
+    display: inline-block;
+    align-items: center;
+    text-align: left;
+
+}
+
+.topMenu {
+    display: inline-block;
+    line-height: 26px;
+    align-items: center;
+    padding: 14px;
+}
+
+li {
+    list-style-type: none;
+}
+
+
+#nav a:hover {
+    color: black
+}
+
+.page-divider {
+    border-bottom: 1px solid #c8c8c8;
+}
+
+#header {
+    margin-bottom: 10px;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#toolList {
+    padding-left: 10px;
+    list-style-type: none;
+    text-align: left;
+    font-family: Montserrat;
+    line-height: 32px;
+
+}
+
+#toolList a:hover {
+    color: #545454;
+}
+
+#page {
+    padding: 50px 0;
+    position: relative
+}
+
+.toolTitle {
+    text-align: center;
+    font-family: Futura;
+    font-size: 38px;
+    letter-spacing: 1px;
+}
+
+.toolPage {
+    font-family: Montserrat;
+}
+
+#pwdRadio {
+    text-align: center;
+    border: none;
+    align-items: center;
+    vertical-align: middle;
+}
+
+.pwdGenButtons {
+    display: inline-block;
+}
+
+.centeredButtonsBox {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 10px;
+}

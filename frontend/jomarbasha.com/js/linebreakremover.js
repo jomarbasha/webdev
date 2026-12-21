@@ -90,7 +90,7 @@ function optionalHeadFootEliminator() {
 
 async function writeTextToClip() {
 
-    payload = outputbox.value
+    payload = outputBox.value
 
     try {
         await navigator.clipboard.writeText(payload)
