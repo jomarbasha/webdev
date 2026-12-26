@@ -146,11 +146,12 @@ li {
     font-family: Montserrat;
 }
 
-#pwdRadio {
+#pwdGenRadio {
     text-align: center;
     border: none;
     align-items: center;
     vertical-align: middle;
+    font-size: 18px;
 }
 
 .pwdGenButtons {
@@ -166,6 +167,20 @@ li {
 }
 
 
+.backToTools {
+    padding: 14px;
+    text-align: center;
+    align-items: center;
+    margin: auto;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.backToToolsWrapper {
+    display: block;
+    justify-content: center;
+    text-align: center;
+}
 
 
 #mobileNav {
