@@ -304,6 +304,12 @@ li {
         display: block;
     }
 
+    @supports (-moz-appearance: none) {
+        @media (pointer: coarse) {
+            margin-left: 0px;
+            margin-right: 0px;
+        }
+    }
 
 
 }
