@@ -1,50 +1,35 @@
-function discoverRadio() {
+
+
+outputBox = document.getElementById("pwdGenTextArea")
+
+
+function generateAsPerRadio() {
     howPwdGen = document.querySelector('input[name="pwdGenRadioGroup"]:checked')
     modePwdGen = howPwdGen.value
 
     if (modePwdGen === 'passphrase') {
         generatePassphrase()
     } else {
-        generatePassword()
+        generateRandomString(24)
     }
 }
 
-
 async function generatePassphrase() {
-    wordlistContainer = await fetch("../data/english-wordlist.txt")
-    wordlistText = await wordlistContainer.text();
-    wordlistArray = wordlistText.split("\n")
-    /*console.log("passphrase executing")
-      console.log(wordlistText.charCodeAt(9))
-      console.log(wordlistText.slice(0, 20))
-      console.log(wordlistArray.slice(0,4)) */
-
-
-
-
-    finalPwdGenArray = new Array(4)
-
-    finalPwdGenArray.forEach((slot, index, arr) => {
-
-        translatedRandomWord = 
-
-            arr[index] = translatedRandomWord
-
-        generateRandomIndexArray()
-
-    });
-
-
-
-
+    const wordListArray = await generateWordListArray()
+    const pwdGenIndexesArray = Array.from(generateRandomIndexArray())
+    const finalPwdGenArray = pwdGenIndexesArray.map((randDigit) => {
+        return translateRandDigitToRandWord(randDigit, wordListArray)
+    })
+    finalPassphrase = convertFinalArrayToFinalString(finalPwdGenArray)
+    outputBox.value = finalPassphrase
 }
 
-function getRandomInt(min, max) {
-    range = max - min + 1;
-    array = new Uint32Array(1);
-    crypto.getRandomValues(array);
-
-    return min + (array[0] % range);
+function convertFinalArrayToFinalString(finalPwdGenArray) {
+    const titleCased = finalPwdGenArray.map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    dashedString = titleCased.join("-")
+    randInteger = Math.floor(Math.random() * ((9 - 1 + 1)))
+    finalDashedString = dashedString + randInteger
+    return finalDashedString
 }
 
 function generateRandomIndexArray() {
@@ -54,18 +39,72 @@ function generateRandomIndexArray() {
     pwdGenIndexesArray.forEach((num, index, arr) => {
         arr[index] = getRandomInt(0, 25322)
     });
-    console.log(pwdGenIndexesArray)
-}
-
-function translateRandDigitToRandWord() {
-
+    return pwdGenIndexesArray
 }
 
 
-function generatePassword() {
+
+function getRandomInt(min, max) {
+    range = max - min + 1;
+    array = new Uint32Array(1);
+    crypto.getRandomValues(array);
+
+    return min + (array[0] % range);
+}
+
+function translateRandDigitToRandWord(randDigit, wordListArray) {
+    randWord = wordListArray.at(randDigit)
+    return randWord
+}
+
+
+async function generateWordListArray() {
+    wordListContainer = await fetch("../data/english-wordlist.txt")
+    wordListText = await wordListContainer.text();
+    wordListArray = wordListText.split("\n")
+    return wordListArray
 
 }
 
-discoverRadio()
+
+function generateRandomString(length) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*"
+    let result = ""
+
+    for (let i = 0; i < length; i++) {
+        const randIndex = getRandomInt(0, 69)
+        const randChar = chars[randIndex]
+        result += randChar
+    }
+    outputBox.value = result
+}
 
 
+
+async function writeTextToClip() {
+    outputBox = document.getElementById("pwdGenTextArea")
+
+    finalDashedString = outputBox.value
+
+    try {
+        await navigator.clipboard.writeText(finalDashedString)
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+
+const button1 = document.getElementById("triggerSendToClipboard");
+
+button1.addEventListener('click', () => {
+    writeTextToClip()
+}
+)
+
+
+const button2 = document.getElementById("triggerGenerate");
+
+button2.addEventListener('click', () => {
+    generateAsPerRadio()
+}
+)
