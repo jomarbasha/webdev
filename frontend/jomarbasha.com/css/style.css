@@ -329,20 +329,24 @@ li {
         display: block;
     }
 
-     #pwdGenTextArea {
-                font-size: 14px;
-                width: 85%;
-            }
-
+    #pwdGenTextArea {
+        font-size: 14px;
+        width: 85%;
+    }
 
     @supports (-moz-appearance: none) {
         @media (pointer: coarse) {
             margin-left: 0px;
             margin-right: 0px;
 
-           
+            #pwdGenTextArea {
+                font-size: 14px;
+                width: 85%;
+            }
+        }
+        #pwdGenTextArea {
+            font-size: 14px;
+            width: 85%;
         }
     }
-
-
 }
