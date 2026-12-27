@@ -274,6 +274,16 @@ li {
 
 }
 
+#pwdGenTextArea {
+
+    width: 60%;
+    text-align: center;
+    display: inline-block;
+    margin: 25px;
+    font-size: 20px
+}
+
+
 
 @media screen and (max-width: 768px) {
     #mobileNav {
@@ -319,10 +329,18 @@ li {
         display: block;
     }
 
+     #pwdGenTextArea {
+                font-size: 14px;
+                width: 85%;
+            }
+
+
     @supports (-moz-appearance: none) {
         @media (pointer: coarse) {
             margin-left: 0px;
             margin-right: 0px;
+
+           
         }
     }
 
