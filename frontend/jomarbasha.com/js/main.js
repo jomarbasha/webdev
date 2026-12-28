@@ -16,7 +16,7 @@ function expandMenu() {
         mobileNavWrapperParent.style.display = "block"
         menuButtonsContainer.style.overflow = "visible"
         const forceDelay = menuButtonsContainer.offsetHeight
-        menuButtonsContainer.style.height = "75px"
+        menuButtonsContainer.style.height = "115px"
         mobileMenuDividerObject.style.display = "block"
 
 

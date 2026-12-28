@@ -18,10 +18,34 @@
 }
 
 @font-face {
+    font-family: FuturaPTBold;
+    src: url(../fonts/Futura/futuraPT-normal-700.woff2);
+}
+
+@font-face {
     font-family: FuturaBold;
     src: url(../fonts/Futura/Futura-Bld.woff2);
 }
 
+@font-face {
+    font-family: ProximaNova;
+    src: url(../fonts/ProximaNova/proximanova-normal-400.woff2);
+}
+
+@font-face {
+    font-family: ProximaNovaSemiBold;
+    src: url(../fonts/ProximaNova/proximanova-normal-600.woff2);
+}
+
+@font-face {
+    font-family: ProximaNovaBold;
+    src: url(../fonts/ProximaNova/proximanova-normal-700.woff2);
+}
+
+@font-face {
+    font-family: ProximaNovaItalic;
+    src: url(../fonts/ProximaNova/proximanova-italic-400.woff2);
+}
 
 
 body {
@@ -283,6 +307,39 @@ li {
     font-size: 20px
 }
 
+#resumeBody {
+    padding: 50px 0;
+    position: relative;
+    font-family: ProximaNova;
+}
+
+.resumeSectionHeaders {
+    font-family: FuturaPTBold;
+    font-size: 23px;
+}
+
+.resumeBulletSections li {
+    list-style-type: disc;
+}
+
+.resumeJobTitleHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.resumeJobTitleHeaderItalic {
+    font-family: ProximaNovaItalic;
+}
+
+.resumeJobTitleHeaderBold {
+    font-family: ProximaNovaBold;
+    font-size: 19px;
+}
+
+.scrunchedOnMobile {
+    display: none;
+}
 
 
 @media screen and (max-width: 768px) {
@@ -334,6 +391,10 @@ li {
         width: 85%;
     }
 
+    .scrunchedOnMobile {
+        display: inline;
+    }
+
     @supports (-moz-appearance: none) {
         @media (pointer: coarse) {
             margin-left: 0px;
@@ -343,10 +404,19 @@ li {
                 font-size: 14px;
                 width: 85%;
             }
+
+            .scrunchedOnMobile {
+                display: inline;
+            }
         }
+
         #pwdGenTextArea {
             font-size: 14px;
             width: 85%;
+        }
+
+        .scrunchedOnMobile {
+            display: inline;
         }
     }
 }
