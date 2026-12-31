@@ -33,7 +33,6 @@ function expandMenu() {
 
 const button1 = document.getElementById("mobileNav");
 
-//button1.addEventListener('click', function () {processRemoval(jsrmvlnbrksinput); pasteOutput();});
 
 button1.addEventListener('click', () => {
     expandMenu()

@@ -17,7 +17,7 @@ function expandMenu() {
         menuButtonsContainer.style.height = "115px"
         mobileMenuDividerObject.style.display = "block"
 
-
+//
 
     } else {
         menuButtonsContainer.style.height = "0px"
@@ -33,7 +33,6 @@ function expandMenu() {
 
 const button1 = document.getElementById("mobileNav");
 
-//button1.addEventListener('click', function () {processRemoval(jsrmvlnbrksinput); pasteOutput();});
 
 button1.addEventListener('click', () => {
     expandMenu()
