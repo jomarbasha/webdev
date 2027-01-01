@@ -3,7 +3,8 @@
 
 <head>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta charset="utf-8" />
+    <meta charset="utf-8">
+    <html lang="en">
     <link rel="icon" type="image/x-icon" href="../img/favicons/jb/zcool121/favicon.ico" />
     <title>jomar basha - contact</title>
     <link rel="stylesheet" href="../css/style.css">
@@ -63,15 +64,34 @@
         </header>
 
         <div class="page-divider"></div>
+
         <div id="contactBody">
 
-            <h2>coming soon...</h1>
-                <br>
-                <br>
-                <a href="..">back</a>
-        </div>
+            <h1 class="contactPageHeaders">Contact</h1>
+            <br>
 
+            <form id="contactForm" method="post" action="../../../backend/jomarbasha.com/php/contact.php">
+                <label for="name">Name <br><input type="text" name="name" id="name" maxlength="255"
+                        class="contactInputBox"></label><br><br>
+                <label for="email">Email Address <span
+                        style="color: rgb(92, 91, 91); font-size: small; white-space: pre-wrap;">  (required)</span><br><input type="email" name="email" id="email" maxlength="255"
+                        class="contactInputBox"></label><br><br>
+                <label for="subject">Subject <br><input type="text" name="subject" id="subject" maxlength="255"
+                        class="contactInputBox"></label><br><br>
+                <label for="messageFromUser">Message </label><br>
+                <textarea cols="30" rows="4" name="messageFromUser" id="messageFromUser" placeholder="Your message"
+                    class="contactInputBox"></textarea><br><br>
+                <input type="submit" class="blackButton" value="SUBMIT" id="contactFormSubmitButton">
+            </form>
+
+
+        </div>
+  <div class="page-divider"></div>
     </div>
+
+  
 
 
 </body>
+
+</html>

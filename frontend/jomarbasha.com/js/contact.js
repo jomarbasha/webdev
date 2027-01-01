@@ -17,7 +17,7 @@ function expandMenu() {
         menuButtonsContainer.style.height = "115px"
         mobileMenuDividerObject.style.display = "block"
 
-//
+        //
 
     } else {
         menuButtonsContainer.style.height = "0px"
@@ -38,3 +38,15 @@ button1.addEventListener('click', () => {
     expandMenu()
 }
 )
+
+
+const contactFormSubmissionTrigger = document.getElementById("contactFormSubmitButton");
+
+contactFormSubmissionTrigger.addEventListener('SubmitEvent', async (event) => {
+    event.preventDefault;
+    const responseFromPHPMailer = await fetch("../../../backend/php/contact.php", {
+        method: "post", body: FormData("contactForm")
+    }
+    )
+    const messageFromPHPMailer = await responseFromPHPMailer.text
+}
